@@ -13,7 +13,7 @@ Vitrina pública inicial de D3D Chile para presentar servicios de impresión 3D,
 
 ## Requisitos locales
 
-- Node.js 20.9 o superior
+- Node.js 22 o superior
 - npm, incluido con Node.js
 - Git
 
@@ -74,18 +74,18 @@ El proyecto cuenta con una identidad visual inicial, layout público, navegació
 
 Rutas públicas existentes: `/`, `/impresion-3d`, `/laser`, `/catalogo`, `/ofertas`, `/lanzamientos`, `/galeria`, `/cotizar`, `/contacto` y `/preguntas-frecuentes`.
 
-En esta etapa no hay base de datos, autenticación, panel administrador, ecommerce, carrito, pagos ni Supabase. Tampoco hay API routes, server actions ni backend real. Los formularios visibles son informativos: sus campos están deshabilitados y no envían ni guardan datos. Los enlaces de correo abren el cliente de correo del visitante; no envían información desde el sitio.
+En esta etapa no hay base de datos conectada, autenticación, panel administrador, ecommerce, carrito ni pagos. Tampoco hay API routes, server actions ni backend real. Los formularios visibles son informativos: sus campos están deshabilitados y no envían ni guardan datos. Los enlaces de correo abren el cliente de correo del visitante; no envían información desde el sitio.
 
 El catálogo, la galería, las ofertas y los lanzamientos contienen referencias simuladas. Valores, disponibilidad, materiales y plazos están sujetos a evaluación y cotización. No se garantiza stock permanente ni se informa una dirección física o teléfono confirmado. El contenido editable permanece en `src/data`.
 
 La planificación funcional se encuentra en [docs/plan-proyecto.md](docs/plan-proyecto.md) y las normas de colaboración en [docs/reglas-desarrollo.md](docs/reglas-desarrollo.md).
 
-La planificación técnica de la futura integración con Supabase y el panel administrador está en [docs/plan-admin-supabase.md](docs/plan-admin-supabase.md). Esta etapa es exclusivamente documental.
+La planificación técnica de la futura integración con Supabase y el panel administrador está en [docs/plan-admin-supabase.md](docs/plan-admin-supabase.md). Consulta la [guía de configuración local de Supabase](docs/configuracion-supabase.md) para preparar un proyecto de desarrollo. El sitio sigue leyendo su contenido desde `src/data`; Supabase todavía no es su fuente activa y sus variables son opcionales.
 
 ## Seguridad
 
 - No subir claves, tokens, contraseñas, credenciales ni secretos al repositorio.
-- No versionar archivos `.env` ni variantes como `.env.local` o `.env.production`.
+- Versionar únicamente la plantilla vacía `.env.example`. Mantener `.env.local`, `.env.production` y las demás variantes fuera de Git.
 - Mantener la regla `.env*` de `.gitignore` y verificar los cambios antes de cada commit.
 - Usar variables de entorno locales para cualquier dato sensible cuando se incorporen integraciones.
 - Revocar y reemplazar inmediatamente cualquier secreto expuesto por error; eliminarlo del último commit no basta si ya fue compartido.
