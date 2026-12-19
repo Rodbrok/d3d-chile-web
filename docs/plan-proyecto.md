@@ -57,7 +57,7 @@ Estas secciones pertenecen a una fase posterior. No se implementarán hasta defi
 - **Cotizaciones:** revisar solicitudes, estados y antecedentes enviados por clientes.
 - **Configuración del sitio:** mantener datos de contacto, textos globales y parámetros operativos.
 
-El alcance técnico preliminar, la migración desde `src/data`, los permisos y las fases de la futura integración se detallan en [plan-admin-supabase.md](plan-admin-supabase.md), sin implementar Supabase ni el panel en esta etapa.
+El alcance técnico preliminar, la migración desde `src/data`, los permisos y las fases de la futura integración se detallan en [plan-admin-supabase.md](plan-admin-supabase.md). El [modelo del catálogo](modelo-base-datos.md) ya está disponible para pruebas locales.
 
 ## Fases futuras
 
@@ -93,4 +93,4 @@ El alcance técnico preliminar, la migración desde `src/data`, los permisos y l
 
 ## Fuera del alcance actual
 
-La etapa inicial no incluye base de datos, autenticación, administración, comercio electrónico, pagos ni Supabase. Tampoco se incorporarán imágenes externas sin autorización o una licencia compatible.
+El sitio público sigue sin lectura remota, autenticación, administración, comercio electrónico ni pagos. Tampoco se incorporarán imágenes externas sin autorización o una licencia compatible.

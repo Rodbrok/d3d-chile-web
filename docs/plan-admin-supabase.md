@@ -30,7 +30,7 @@ El alcance no incluye comercio electrónico, inventario transaccional, pagos ni 
 
 El sitio usa Next.js con App Router, TypeScript y Tailwind CSS. Es una vitrina pública con contenido estático local; sus rutas actuales son `/`, `/impresion-3d`, `/laser`, `/catalogo`, `/ofertas`, `/lanzamientos`, `/galeria`, `/cotizar`, `/contacto` y `/preguntas-frecuentes`.
 
-El contenido se administra desde `src/data` y sus contratos se definen en `src/types`. No hay base de datos, autenticación, panel administrador, APIs ni Supabase. Los formularios visibles no procesan envíos reales: son vistas informativas y los llamados a contactar utilizan correo o navegación pública. Los productos, ofertas, lanzamientos y trabajos son referencias simuladas; las imágenes de ejemplo incluyen visuales CSS y no prueban disponibilidad, stock ni trabajos realizados.
+El contenido se administra desde `src/data` y sus contratos se definen en `src/types`. El SDK está configurado y el [modelo del catálogo](modelo-base-datos.md) se valida localmente. Siguen pendientes la lectura remota, autenticación, panel y APIs. Los formularios visibles no procesan envíos reales: son vistas informativas y los llamados a contactar utilizan correo o navegación pública. Los productos, ofertas, lanzamientos y trabajos son referencias simuladas; las imágenes de ejemplo incluyen visuales CSS y no prueban disponibilidad, stock ni trabajos realizados.
 
 ## 4. Estrategia de migración desde src/data
 
@@ -68,7 +68,7 @@ Las siguientes entidades son propuestas, no un esquema definitivo ni migraciones
 | Entidad | Propósito y campos sugeridos | Relaciones | Estado o visibilidad |
 | --- | --- | --- | --- |
 | `products` | Fichas: `id`, `slug`, `name`, `description`, `price_note`, `price_from` opcional, `currency`, `tags`, `commercial_status`, `visual_key`, `image_path`, `image_alt`, `quote_action`, campos editoriales comunes. | `category_id` hacia `product_categories`; varios servicios mediante `product_services` si corresponde. | Publicar solo referencias aprobadas; `commercial_status` conserva disponibilidad a pedido o evaluación sin implicar stock. |
-| `product_categories` | Clasificación: `id`, `slug`, `name`, `description`, campos editoriales comunes. | Una categoría agrupa varios productos; relación opcional desde lanzamientos o galería tras revisar taxonomía. | Solo categorías publicadas y con contenido visible; impedir borrados que dejen referencias inválidas. |
+| `product_categories` | Clasificación: `id`, `slug`, `name`, `description`, campos editoriales comunes. | Una categoría agrupa varios productos; relación opcional desde lanzamientos o galería tras revisar taxonomía. | Solo categorías publicadas, incluso vacías; impedir borrados que dejen referencias inválidas. |
 | `services` | Servicios: `id`, `slug`, `name`, `description`, `materials`, `applications`, `file_requirements`, `conditions`, campos editoriales comunes. | Productos, ofertas, lanzamientos y proyectos pueden asociarse a uno o varios servicios. | Publicación editorial; distinguir impresión 3D, corte y grabado láser. |
 | `offers` | Promociones: `id`, `slug`, `name`, `description`, `benefit`, `conditions`, `validity_note`, `starts_at`, `ends_at` opcionales, `tags`, `visual_key`, `image_path`, `quote_action`, campos editoriales comunes. | Asociación opcional con productos y servicios; pueden existir promociones generales. | Publicación y vigencia independientes; fechas estructuradas solo si están confirmadas. |
 | `launches` | Novedades: `id`, `slug`, `name`, `description`, `benefit`, `development_status`, `period_note`, `expected_at` opcional, `price_note`, `tags`, `visual_key`, `image_path`, `action`, campos editoriales comunes. | Producto futuro opcional, categoría opcional y varios servicios. | Avance: en diseño, en prueba, próximamente o disponible bajo consulta; publicación por separado. |
@@ -190,4 +190,4 @@ En cada fase ejecutar `git diff --check`, `npm run lint` y `npm run build`, adem
 - [ ] Definir backups, restauración, auditoría y responsables de mantenimiento.
 - [ ] Acordar criterios de aceptación y comprobaciones de lint, build, móvil y seguridad por fase.
 
-Esta documentación deja preparado el camino para continuar con el Prompt 014. El contenido de ese prompt debe revisarse al recibirlo; este plan no autoriza ni anticipa su implementación.
+Consultar el modelo local antes de continuar con la fase de lectura pública.

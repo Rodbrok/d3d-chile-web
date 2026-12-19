@@ -43,4 +43,4 @@ Visita `http://localhost:3000`. Reinicia el servidor de desarrollo después de e
 
 ## Qué queda pendiente
 
-El cliente se crea solo cuando un futuro módulo lo solicita y la configuración es válida. Todavía quedan por definir las tablas, migraciones, políticas RLS, semillas de datos y pruebas de permisos. La lectura de contenido remoto, la autenticación, el panel administrador, los formularios reales y el almacenamiento pertenecen a fases posteriores descritas en el [plan técnico](plan-admin-supabase.md).
+El cliente se crea solo cuando un futuro módulo lo solicita y la configuración es válida. El [modelo local del catálogo](modelo-base-datos.md) incluye migraciones, RLS, semillas y pruebas de permisos. La lectura de contenido remoto, la autenticación, el panel administrador, los formularios reales y el almacenamiento pertenecen a fases posteriores descritas en el [plan técnico](plan-admin-supabase.md).
