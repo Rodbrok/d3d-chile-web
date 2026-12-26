@@ -1,6 +1,6 @@
 # Catálogo local de D3D Chile
 
-PostgreSQL permite exigir integridad entre fichas, categorías y servicios en cada escritura. Supabase aporta un entorno reproducible con migraciones, roles de API y pruebas pgTAP. La web sigue leyendo exclusivamente de `src/data`. Este modelo solo prepara la futura lectura del catálogo.
+PostgreSQL permite exigir integridad entre fichas, categorías y servicios en cada escritura. Supabase aporta un entorno reproducible con migraciones, roles de API y pruebas pgTAP. El [catálogo dinámico](catalogo-dinamico.md) puede leer este modelo en Docker. El origen predeterminado sigue siendo estático.
 
 ```mermaid
 erDiagram
