@@ -1,3 +1,5 @@
+import { connection } from "next/server";
+import { getCatalog } from "@/features/catalog/server";
 import type { Metadata } from "next";
 
 import { CatalogProductCard } from "@/components/catalog/CatalogProductCard";
@@ -16,7 +18,11 @@ export const metadata: Metadata = {
     "Catálogo referencial de productos y trabajos personalizados de impresión 3D, corte y grabado láser.",
 };
 
-export default function CatalogPage() {
+export default async function CatalogPage() {
+  await connection();
+  const catalog = await getCatalog();
+  const categories = catalog?.categories ?? [];
+  const products = catalog?.products ?? [];
   const content = catalogContent;
 
   return (
@@ -45,7 +51,7 @@ export default function CatalogPage() {
               <div className="absolute right-12 bottom-10 left-12 h-16 rounded-full border border-rose-300/40" aria-hidden="true" />
               <div className="absolute inset-x-8 top-1/2 h-px bg-gradient-to-r from-transparent via-cyan-300 to-transparent" aria-hidden="true" />
             </div>
-            <span className="absolute top-3 right-4 rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-xs text-slate-300">10 referencias</span>
+            <span className="absolute top-3 right-4 rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-xs text-slate-300">{products.length} {products.length === 1 ? "referencia" : "referencias"}</span>
             <span className="absolute bottom-6 left-0 rounded-full border border-slate-700 bg-slate-900 px-4 py-2 text-xs text-slate-300">Fabricación a pedido</span>
           </div>
         </Container>
@@ -54,14 +60,14 @@ export default function CatalogPage() {
       <section id="categorias" className="scroll-mt-20 bg-[#0f172a] py-20 sm:py-24">
         <Container>
           <SectionHeader eyebrow={content.categories.eyebrow} title={content.categories.title} description={content.categories.description} />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{content.categories.items.map((category) => <CategoryPill key={category.name} category={category} />)}</ul>
+          {categories.length ? <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{categories.map((category, index) => <CategoryPill key={index} category={category} />)}</ul> : <p className="mt-8">{catalog ? "No hay categorías disponibles." : "No pudimos cargar el catálogo. Inténtalo más tarde."}</p>}
         </Container>
       </section>
 
       <section className="border-y border-slate-800 bg-[#0b1220] py-20 sm:py-24">
         <Container>
           <SectionHeader eyebrow={content.products.eyebrow} title={content.products.title} description={content.products.description} />
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">{content.products.items.map((product, index) => <CatalogProductCard key={product.name} product={product} index={index} />)}</div>
+          {products.length ? <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">{products.map((product, index) => <CatalogProductCard key={index} product={product} index={index} />)}</div> : catalog && <p className="mt-8">Por ahora no hay productos disponibles.</p>}
         </Container>
       </section>
 

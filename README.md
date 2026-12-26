@@ -80,7 +80,7 @@ El catálogo, la galería, las ofertas y los lanzamientos contienen referencias 
 
 La planificación funcional se encuentra en [docs/plan-proyecto.md](docs/plan-proyecto.md) y las normas de colaboración en [docs/reglas-desarrollo.md](docs/reglas-desarrollo.md).
 
-La planificación técnica de la futura integración con Supabase y el panel administrador está en [docs/plan-admin-supabase.md](docs/plan-admin-supabase.md). Consulta la [guía de configuración local de Supabase](docs/configuracion-supabase.md) para preparar un proyecto de desarrollo. El sitio sigue leyendo su contenido desde `src/data`; Supabase todavía no es su fuente activa y sus variables son opcionales.
+La planificación técnica de la futura integración con Supabase y el panel administrador está en [docs/plan-admin-supabase.md](docs/plan-admin-supabase.md). Consulta la [guía de configuración local de Supabase](docs/configuracion-supabase.md) para preparar un proyecto de desarrollo. Por defecto el sitio usa `src/data`. La [guía del catálogo dinámico](docs/catalogo-dinamico.md) explica cómo probar `/catalogo` con Supabase en Docker sin conectar el proyecto remoto.
 
 El [modelo local del catálogo](docs/modelo-base-datos.md) describe las migraciones, semillas y pruebas de seguridad en `supabase/`.
 

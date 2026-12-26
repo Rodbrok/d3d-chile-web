@@ -30,7 +30,7 @@ El alcance no incluye comercio electrónico, inventario transaccional, pagos ni 
 
 El sitio usa Next.js con App Router, TypeScript y Tailwind CSS. Es una vitrina pública con contenido estático local; sus rutas actuales son `/`, `/impresion-3d`, `/laser`, `/catalogo`, `/ofertas`, `/lanzamientos`, `/galeria`, `/cotizar`, `/contacto` y `/preguntas-frecuentes`.
 
-El contenido se administra desde `src/data` y sus contratos se definen en `src/types`. El SDK está configurado y el [modelo del catálogo](modelo-base-datos.md) se valida localmente. Siguen pendientes la lectura remota, autenticación, panel y APIs. Los formularios visibles no procesan envíos reales: son vistas informativas y los llamados a contactar utilizan correo o navegación pública. Los productos, ofertas, lanzamientos y trabajos son referencias simuladas; las imágenes de ejemplo incluyen visuales CSS y no prueban disponibilidad, stock ni trabajos realizados.
+El [catálogo local](catalogo-dinamico.md) admite lectura opcional desde Docker. Por defecto el contenido se administra desde `src/data` y sus contratos se definen en `src/types`. El SDK está configurado y el [modelo del catálogo](modelo-base-datos.md) se valida localmente. Siguen pendientes la lectura remota, autenticación, panel y APIs. Los formularios visibles no procesan envíos reales: son vistas informativas y los llamados a contactar utilizan correo o navegación pública. Los productos, ofertas, lanzamientos y trabajos son referencias simuladas; las imágenes de ejemplo incluyen visuales CSS y no prueban disponibilidad, stock ni trabajos realizados.
 
 ## 4. Estrategia de migración desde src/data
 

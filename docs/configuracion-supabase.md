@@ -39,7 +39,7 @@ npm ci
 npm run dev
 ```
 
-Visita `http://localhost:3000`. Reinicia el servidor de desarrollo después de editar `.env.local`. Ver el sitio confirma que Next.js está funcionando. En esta etapa el sitio aún no contacta a Supabase.
+Visita `http://localhost:3000`. Reinicia el servidor de desarrollo después de editar `.env.local`. Ver el sitio confirma que Next.js está funcionando. Estas variables no activan el [catálogo dinámico local](catalogo-dinamico.md), que usa configuración independiente del servidor.
 
 ## Qué queda pendiente
 
